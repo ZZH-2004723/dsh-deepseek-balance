@@ -1,0 +1,30 @@
+# DeepSeek Balance
+
+A compact account-balance card for the DSH sidebar, shown above the music player. [中文说明](./README.zh.md)
+
+## What it shows
+
+- The current available balance of the signed-in DeepSeek account, with recharge and bonus wallets merged per currency.
+- The last update time is always shown; when there is a positive bonus balance, "Incl. credit …" is shown together with the update time.
+- "Refreshing…" while loading, replaced by the new update time on success. A busy state never relies on animation alone, including under reduced motion.
+- Loading, signed-out, and failed states are explicitly distinguished; a failure is never presented as a zero balance.
+- If a previous read succeeded and a later refresh fails, the last amount is kept with "Refresh failed · Updated …".
+
+## Data and refresh
+
+The card reads through the existing signed-in DeepSeek account connection in DSH, using the same Client Remote `account.getBalance` as the official Account Settings page. It never reads, stores, or displays credentials, and makes no direct requests to DeepSeek sites.
+
+It refreshes every 60 seconds, when the page becomes visible again, on the `account-ui/refresh` event, and when the card is clicked. Balances are summed per currency from the recharge wallets (`value`) and bonus wallets (`bonusWallets`). Positive amounts are truncated to two decimals following the platform display convention; positive amounts below 0.01 are shown as `<¥0.01` or `<$0.01`.
+
+When no DeepSeek account is signed in, the card asks the user to sign in. If the runtime does not provide the account Remote, the plugin stays inactive instead of breaking the interface.
+
+## Placement
+
+The entry registers with `sidebar.footer.action` (order 4), below the off-peak indicator and above the cyber-red-ui music player (order 5). Themes that keep a 56px rail when collapsed show a compact wallet button with the amount in its accessible label and tooltip; clicking still refreshes. The currently used cyber-red-ui theme hides the sidebar entirely when collapsed, so the button is not shown there.
+
+## Requirements and installation
+
+- DSH `^0.3.0-rc.2`
+- Client platform: `web`, injected into `@deepseek-ai/dsh-client-ui-sidebar`
+- Requires the runtime to provide `remote.account`
+- Install this directory as a DSH plugin bundle. `cordis.patch.yml` registers the client module, and `client.js` renders the card; `index.js` is the empty host-side entry.

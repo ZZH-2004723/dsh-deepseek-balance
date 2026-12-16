@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek balance",
+    "description": "Shows the signed-in DeepSeek account's current available balance above the sidebar music player. Top-up and granted wallets are combined per currency, with granted credit noted separately when present. The amount refreshes every 60 seconds, when the page becomes visible again, after an account refresh, and on click. It reads through DSH's existing DeepSeek account connection and never reads, stores, or displays credentials. A DeepSeek account sign-in is required; otherwise the row says it is not signed in."
+  }
+}
