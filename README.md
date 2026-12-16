@@ -1,8 +1,16 @@
-# DeepSeek Balance
+# DeepSeek 余额
+
+v1.0.0
+
+`@local/dsh-deepseek-balance`
+
+在左侧栏显示已登录 DeepSeek 账户的当前可用余额。按币种合并充值余额与赠金余额，存在赠金时单独注明。每 60 秒、页面重新可见时、账户刷新后及点击卡片时刷新。通过 DSH 现有的 DeepSeek 账户连接读取，不读取、保存或展示凭据；需要先登录 DeepSeek 账户，未登录时会显示相应提示。
+
+## DeepSeek Balance
 
 A compact account-balance card for the DSH sidebar, shown above the music player. [中文说明](./README.zh.md)
 
-## What it shows
+### What it shows
 
 - The current available balance of the signed-in DeepSeek account, with recharge and bonus wallets merged per currency.
 - The last update time is always shown; when there is a positive bonus balance, "Incl. credit …" is shown together with the update time.
@@ -10,7 +18,7 @@ A compact account-balance card for the DSH sidebar, shown above the music player
 - Loading, signed-out, and failed states are explicitly distinguished; a failure is never presented as a zero balance.
 - If a previous read succeeded and a later refresh fails, the last amount is kept with "Refresh failed · Updated …".
 
-## Data and refresh
+### Data and refresh
 
 The card reads through the existing signed-in DeepSeek account connection in DSH, using the same Client Remote `account.getBalance` as the official Account Settings page. It never reads, stores, or displays credentials, and makes no direct requests to DeepSeek sites.
 
@@ -18,11 +26,11 @@ It refreshes every 60 seconds, when the page becomes visible again, on the `acco
 
 When no DeepSeek account is signed in, the card asks the user to sign in. If the runtime does not provide the account Remote, the plugin stays inactive instead of breaking the interface.
 
-## Placement
+### Placement
 
 The entry registers with `sidebar.footer.action` (order 4), below the off-peak indicator and above the cyber-red-ui music player (order 5). Themes that keep a 56px rail when collapsed show a compact wallet button with the amount in its accessible label and tooltip; clicking still refreshes. The currently used cyber-red-ui theme hides the sidebar entirely when collapsed, so the button is not shown there.
 
-## Requirements and installation
+### Requirements and installation
 
 - DSH `^0.3.0-rc.2`
 - Client platform: `web`, injected into `@deepseek-ai/dsh-client-ui-sidebar`
