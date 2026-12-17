@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Shows the signed-in DeepSeek account balance above the sidebar music player and refreshes it automatically or on click.",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -16,6 +17,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
+    "LICENSE",
     "README.md",
     "README.zh.md"
   ],

@@ -34,3 +34,7 @@ The entry registers with `sidebar.footer.action` (order 4), below the off-peak i
 - Client platform: `web`, injected into `@deepseek-ai/dsh-client-ui-sidebar`
 - Requires the runtime to provide `remote.account`
 - Install this directory as a DSH plugin bundle. `cordis.patch.yml` registers the client module, and `client.js` renders the card; `index.js` is the empty host-side entry.
+
+## License
+
+[MIT](./LICENSE)
