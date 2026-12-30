@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-deepseek-balance",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "Shows the signed-in DeepSeek account balance above the sidebar music player and refreshes it automatically or on click.",
+  "description": "Shows the signed-in DeepSeek account balance in the sidebar footer and refreshes it automatically or on click.",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -22,7 +22,7 @@
     "README.zh.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

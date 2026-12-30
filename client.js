@@ -6,7 +6,7 @@ window.__ModuleLoader__.load({
 
     const NS = 'deepseek.balance'
     // DSH runtime version this bundle targets; Platform only uses it as client metadata.
-    const CLIENT_VERSION = '0.3.0-rc.2'
+    const CLIENT_VERSION = '0.4.0-rc.1'
 
     const en = {
       caption: 'DeepSeek balance',
@@ -166,12 +166,17 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = [
-      'div:has(> div[data-slot="sidebar.footer.action"] .dsh-balance:not(.dsh-balance--rail)){display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;gap:0 !important;width:100% !important;max-width:none !important;min-width:0 !important;box-sizing:border-box !important;}',
+      // The host footer row is a horizontal flex row around the layout-neutral
+      // `sidebar.footer.action` slot anchor (display:contents). Target that row
+      // through the standard slot anchor so the full-width stacked position
+      // above Settings holds with or without any other footer occupant (such as
+      // a music player), in wide and rail layouts alike.
+      'div:has(> div[data-slot="sidebar.footer.action"] .dsh-balance){display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;gap:0 !important;width:100% !important;max-width:none !important;min-width:0 !important;box-sizing:border-box !important;}',
       '.dsh-balance{flex:0 0 auto;appearance:none;-webkit-appearance:none;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:calc(100% - 16px);min-width:0;margin:4px 8px 0;padding:8px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;text-align:left;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease;}',
       '.dsh-balance:not(:disabled):hover{background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l2);}',
       '.dsh-balance:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px;}',
       '.dsh-balance:disabled{cursor:default;opacity:1;}',
-      '.dsh-balance--rail{flex:none;width:36px;height:36px;margin:4px 0 0;padding:0;justify-content:center;border-radius:10px;}',
+      '.dsh-balance--rail{flex:none;align-self:center;width:36px;height:36px;margin:4px 0 0;padding:0;justify-content:center;border-radius:10px;}',
       '.dsh-balance__glyph{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent);}',
       '.dsh-balance[data-state="signed-out"] .dsh-balance__glyph{color:var(--dsw-alias-state-idle-primary);background:color-mix(in srgb,var(--dsw-alias-state-idle-primary) 14%,transparent);}',
       '.dsh-balance[data-state="error"] .dsh-balance__glyph,.dsh-balance[data-state="stale"] .dsh-balance__glyph{color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 14%,transparent);}',
@@ -403,7 +408,7 @@ window.__ModuleLoader__.load({
         return ctx.slots.register({
           name: 'sidebar.footer.action',
           id: 'deepseek-balance',
-          order: 4,
+          order: 2,
           locale: NS,
         }, createBalanceWidget(ctx))
       })
